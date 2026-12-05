@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore web development projects by Alex Morgan, featuring accessible interfaces, semantic structures, and SEO-optimized builds.">
+  <meta name="robots" content="index, follow">
+  <title>Projects | Alex Morgan Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Projects & Case Studies</h1>
+    <p>Selected work demonstrating clean structure and inclusive design</p>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article id="task-manager" aria-labelledby="proj1-title">
+      <h2 id="proj1-title">1. Semantic Task Manager</h2>
+      <p>Published: <time datetime="2026-09-15">September 15, 2026</time></p>
+
+      <section aria-labelledby="proj1-overview">
+        <h3 id="proj1-overview">Overview</h3>
+        <p>
+          A lightweight productivity web app that avoids unnecessary <code><div></code> wrappers in favor of 
+          native HTML5 interactive elements.
+        </p>
+        <figure>
+          <blockquote>
+            "Achieved 100/100 scores across Lighthouse Accessibility, Best Practices, and SEO audits."
+          </blockquote>
+          <figcaption>— Audit Benchmark Summary</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="proj1-tech">
+        <h3 id="proj1-tech">Accessibility Features Implemented</h3>
+        <ul>
+          <li>Full keyboard tab navigation with visible focus indicators</li>
+          <li>Screen-reader announcements via <code>aria-live="polite"</code></li>
+          <li>High-contrast typography meeting WCAG AAA standards</li>
+        </ul>
+      </section>
+    </article>
+
+    <hr>
+
+    <article id="weather-dashboard" aria-labelledby="proj2-title">
+      <h2 id="proj2-title">2. Accessible Weather Dashboard</h2>
+      <p>Published: <time datetime="2026-06-10">June 10, 2026</time></p>
+
+      <section aria-labelledby="proj2-overview">
+        <h3 id="proj2-overview">Overview</h3>
+        <p>
+          A forecast application structured with semantic data tables and descriptive ARIA labels for 
+          screen-reader clarity.
+        </p>
+      </section>
+
+      <aside aria-label="Project Archive Note">
+        <p>Source code and W3C validation reports are available upon request via the <a href="contact.html">contact page</a>.</p>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#main-content">Back to top</a></li>
+      </ul>
+    </nav>
+    <p>© <time datetime="2026">2026</time> Alex Morgan. All rights reserved.</p>
+  </footer>
+</body>
+</html>

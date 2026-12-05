@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Alex Morgan for web development, accessibility audits, and collaboration opportunities.">
+  <meta name="robots" content="index, follow">
+  <title>Contact | Alex Morgan Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Contact Me</h1>
+    <p>Have a project in mind or want to discuss web accessibility?</p>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Send a Message</h2>
+      <p id="form-instructions">All fields marked with <abbr title="required">*</abbr> are required. Use the <kbd>Tab</kbd> key to navigate fields.</p>
+
+      <form action="#" method="post" aria-describedby="form-instructions">
+        <fieldset>
+          <legend>Your Contact Details</legend>
+
+          <div class="form-group">
+            <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+            <input 
+              type="text" 
+              id="full-name" 
+              name="full_name" 
+              autocomplete="name" 
+              required 
+              aria-required="true"
+              placeholder="e.g., Jordan Lee">
+          </div>
+
+          <div class="form-group">
+            <label for="email-address">Email Address <span aria-hidden="true">*</span></label>
+            <input 
+              type="email" 
+              id="email-address" 
+              name="email_address" 
+              autocomplete="email" 
+              required 
+              aria-required="true"
+              aria-describedby="email-hint"
+              placeholder="e.g., jordan@example.com">
+            <small id="email-hint">Your email will never be shared with third parties.</small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Inquiry Details</legend>
+
+          <div class="form-group">
+            <label for="inquiry-topic">Topic</label>
+            <select id="inquiry-topic" name="topic">
+              <option value="project">New Web Project</option>
+              <option value="audit">Accessibility / SEO Audit</option>
+              <option value="collaboration">General Collaboration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message-body">Message <span aria-hidden="true">*</span></label>
+            <textarea 
+              id="message-body" 
+              name="message" 
+              rows="5" 
+              required 
+              aria-required="true"
+              placeholder="Tell me about your timeline and goals..."></textarea>
+          </div>
+        </fieldset>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <aside aria-labelledby="direct-contact-heading">
+      <h2 id="direct-contact-heading">Direct Channels</h2>
+      <address>
+        Email: <a href="mailto:alex.morgan@example.com">alex.morgan@example.com</a><br>
+        Location: Remote / Worldwide
+      </address>
+    </aside>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#main-content">Back to top</a></li>
+      </ul>
+    </nav>
+    <p>© <time datetime="2026">2026</time> Alex Morgan. Built with semantic HTML5.</p>
+  </footer>
+</body>
+</html>

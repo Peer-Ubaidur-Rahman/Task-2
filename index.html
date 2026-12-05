@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Alex Morgan, a Full-Stack Web Developer specializing in accessible, semantic HTML5 and modern web applications.">
+  <meta name="keywords" content="Alex Morgan, Web Developer, Semantic HTML5, Accessibility, WCAG, Portfolio">
+  <meta name="author" content="Alex Morgan">
+  <meta name="robots" content="index, follow">
+  <title>Alex Morgan | Web Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Keyboard Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <h1>Alex Morgan</h1>
+    <p>Frontend & Accessibility-Focused Web Developer</p>
+
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <article aria-labelledby="about-heading">
+      <h2 id="about-heading">About Me</h2>
+      <p>
+        I build fast, inclusive, and <mark>WCAG-compliant web experiences</mark> using clean semantic markup. 
+        My goal is to ensure the web remains usable for everyone, regardless of device or assistive technology.
+      </p>
+
+      <section aria-labelledby="skills-heading">
+        <h3 id="skills-heading">Core Technical Skills</h3>
+        <ul>
+          <li>Semantic HTML5 & WAI-ARIA Landmarks</li>
+          <li>Responsive CSS3 & Modern Layouts</li>
+          <li>Vanilla JavaScript (ES6+) & DOM Accessibility</li>
+          <li>Lighthouse Performance, SEO & Accessibility Auditing</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="routine-heading">
+        <h3 id="routine-heading">Daily Development Workflow</h3>
+        <p>
+          My focused coding block begins daily at <time datetime="08:00">8:00 AM</time> and runs for 
+          <time datetime="PT3H">3 hours</time>, dedicated to building accessible UI components and auditing markup.
+        </p>
+
+        <aside aria-label="Developer Fun Fact">
+          <details>
+            <summary>Curious about my accessibility testing stack?</summary>
+            <p>
+              Every page is tested using keyboard-only tab navigation, NVDA/VoiceOver screen readers, 
+              the W3C Markup Validator, and Google Lighthouse.
+            </p>
+          </details>
+        </aside>
+      </section>
+    </article>
+
+    <hr>
+
+    <article aria-labelledby="featured-heading">
+      <h2 id="featured-heading">Featured Work</h2>
+      <section aria-labelledby="proj-preview-heading">
+        <h3 id="proj-preview-heading">Semantic Task Manager</h3>
+        <p>A zero-dependency task tracker engineered with native HTML5 dialog, details, and ARIA live regions.</p>
+        <p><a href="projects.html#task-manager">Read full case study →</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <nav aria-label="Footer Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#main-content">Back to top</a></li>
+      </ul>
+    </nav>
+    <p>© <time datetime="2026">2026</time> Alex Morgan. Built with semantic HTML5.</p>
+  </footer>
+</body>
+</html>

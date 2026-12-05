@@ -1,0 +1,460 @@
+/* =========================================
+   1. CSS RESET & BASE DEFAULTS
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================================
+   2. CSS CUSTOM VARIABLES (LIGHT THEME DEFAULT)
+   ========================================= */
+:root {
+  /* Colors */
+  --BG-COLOR: #f8fafc;
+  --ALT-BG-COLOR: #ffffff;
+  --SURFACE-COLOR: #eff6ff;
+  --RADIAL-COLOR: #e2e8f0;
+  --TEXT-COLOR: #0f172a;
+  --MUTED-TEXT: #334155;
+  --ACCENT-COLOR: #0044cc;
+  --ACCENT-HOVER: #002d8a;
+  --ACCENT-TEXT: #ffffff;
+  --BORDER-COLOR: #cbd5e1;
+  --MARK-BG: #fef08a;
+  --MARK-TEXT: #0f172a;
+
+  /* Typography */
+  --FF: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --FS: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --FS-SM: 0.875rem;
+  --FS-LG: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+  --FS-XL: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+
+  /* General Spacing, Borders & Shadows */
+  --PADDING: clamp(1rem, 2.5vw, 2rem);
+  --RADIUS: 12px;
+  --BORDERS: 1px solid var(--BORDER-COLOR);
+  --SHADOWS: 0 6px 16px -4px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================
+   3. DYNAMIC DARK MODE (OS / BROWSER PREFERENCE)
+   ========================================= */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --BG-COLOR: #0b1120;
+    --ALT-BG-COLOR: #131c31;
+    --SURFACE-COLOR: #1e293b;
+    --RADIAL-COLOR: #1e293b;
+    --TEXT-COLOR: #f1f5f9;
+    --MUTED-TEXT: #cbd5e1;
+    --ACCENT-COLOR: #60a5fa;
+    --ACCENT-HOVER: #93c5fd;
+    --ACCENT-TEXT: #0b1120;
+    --BORDER-COLOR: #334155;
+    --MARK-BG: #fde047;
+    --MARK-TEXT: #0b1120;
+    --SHADOWS: 0 8px 20px -4px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* =========================================
+   4. TWO-DIMENSIONAL PAGE LAYOUT (CSS GRID)
+   ========================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--FF);
+  font-size: var(--FS);
+  line-height: 1.65;
+  color: var(--TEXT-COLOR);
+  background-color: var(--BG-COLOR);
+  background-image: radial-gradient(circle at top right, var(--RADIAL-COLOR), var(--BG-COLOR) 60%);
+
+  /* Mobile-First 2D Page Grid */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+}
+
+/* =========================================
+   5. ACCESSIBILITY SKIP LINK & FOCUS STATES
+   ========================================= */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: var(--ACCENT-COLOR);
+  color: var(--ACCENT-TEXT);
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  border-radius: var(--RADIUS);
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--ACCENT-COLOR);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   6. HEADER & PRIMARY NAVIGATION (FLEXBOX)
+   ========================================= */
+header {
+  grid-area: header;
+  background-color: var(--ALT-BG-COLOR);
+  border-bottom: var(--BORDERS);
+  box-shadow: var(--SHADOWS);
+  padding: var(--PADDING);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+header h1 {
+  font-size: var(--FS-XL);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  color: var(--MUTED-TEXT);
+  font-size: var(--FS);
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+header nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--TEXT-COLOR);
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+header nav a:hover {
+  background-color: var(--SURFACE-COLOR);
+  color: var(--ACCENT-COLOR);
+}
+
+header nav a[aria-current="page"] {
+  background-color: var(--ACCENT-COLOR);
+  color: var(--ACCENT-TEXT);
+}
+
+/* =========================================
+   7. MAIN CONTENT & RESPONSIVE GRID
+   ========================================= */
+main {
+  grid-area: main;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: var(--PADDING);
+
+  /* Mobile-First Single Column Grid */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+main hr {
+  display: none; /* Replaced visually by Grid gap & card surfaces */
+}
+
+article,
+main > section {
+  background-color: var(--ALT-BG-COLOR);
+  border: var(--BORDERS);
+  border-radius: var(--RADIUS);
+  padding: var(--PADDING);
+  box-shadow: var(--SHADOWS);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+h2 {
+  font-size: var(--FS-LG);
+  line-height: 1.3;
+  border-bottom: var(--BORDERS);
+  padding-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.3rem);
+  margin-bottom: 0.5rem;
+}
+
+mark {
+  background-color: var(--MARK-BG);
+  color: var(--MARK-TEXT);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+a {
+  color: var(--ACCENT-COLOR);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--ACCENT-HOVER);
+}
+
+/* Skills & Feature Lists as Responsive Mini-Cards */
+article ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 0.85rem;
+}
+
+article li {
+  background-color: var(--SURFACE-COLOR);
+  border: var(--BORDERS);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-weight: 500;
+}
+
+/* Blockquote & Figure Styling */
+figure {
+  background-color: var(--SURFACE-COLOR);
+  border-left: 4px solid var(--ACCENT-COLOR);
+  padding: 1rem 1.25rem;
+  border-radius: 0 8px 8px 0;
+  margin-top: 0.75rem;
+}
+
+blockquote {
+  font-style: italic;
+  margin-bottom: 0.35rem;
+}
+
+figcaption {
+  font-size: var(--FS-SM);
+  color: var(--MUTED-TEXT);
+  font-weight: 600;
+}
+
+/* Aside & Interactive Details/Summary */
+aside {
+  background-color: var(--SURFACE-COLOR);
+  border: var(--BORDERS);
+  border-left: 4px solid var(--ACCENT-COLOR);
+  border-radius: var(--RADIUS);
+  padding: 1.1rem 1.25rem;
+}
+
+summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+details p {
+  margin-top: 0.75rem;
+  color: var(--MUTED-TEXT);
+}
+
+/* =========================================
+   8. ACCESSIBLE CONTACT FORM (GRID & FLEXBOX)
+   ========================================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+fieldset {
+  border: var(--BORDERS);
+  border-radius: var(--RADIUS);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+legend {
+  font-weight: 700;
+  padding: 0 0.5rem;
+  color: var(--ACCENT-COLOR);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: var(--FS-SM);
+}
+
+small {
+  color: var(--MUTED-TEXT);
+  font-size: 0.825rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--TEXT-COLOR);
+  background-color: var(--BG-COLOR);
+  border: var(--BORDERS);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ACCENT-COLOR);
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  background-color: var(--ACCENT-COLOR);
+  color: var(--ACCENT-TEXT);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.8rem 1.75rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: var(--SHADOWS);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--ACCENT-HOVER);
+  transform: translateY(-1px);
+}
+
+address {
+  font-style: normal;
+  margin-top: 0.75rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   9. FOOTER (FLEXBOX)
+   ========================================= */
+footer {
+  grid-area: footer;
+  background-color: var(--ALT-BG-COLOR);
+  border-top: var(--BORDERS);
+  padding: var(--PADDING);
+  margin-top: 2rem;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+footer nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+footer nav a {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer p {
+  font-size: var(--FS-SM);
+  color: var(--MUTED-TEXT);
+}
+
+/* =========================================
+   10. TABLET BREAKPOINT (min-width: 48rem / 768px)
+   ========================================= */
+@media screen and (min-width: 48rem) {
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header p {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  /* Two-column layout for form fields on tablet+ */
+  fieldset:first-of-type {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  footer {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* =========================================
+   11. DESKTOP BREAKPOINT (min-width: 64rem / 1024px)
+   ========================================= */
+@media screen and (min-width: 64rem) {
+  /* Two-dimensional asymmetric 2-column grid on desktop */
+  main {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  /* Make primary article span full width if it's the only large block, or sit cleanly beside secondary cards */
+  main > article:first-child {
+    grid-column: 1 / 2;
+  }
+
+  main > article:nth-of-type(2),
+  main > aside {
+    grid-column: 2 / 3;
+    position: sticky;
+    top: 1.5rem;
+  }
+}
